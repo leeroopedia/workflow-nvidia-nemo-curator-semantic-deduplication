@@ -1,0 +1,40 @@
+# Semantic Deduplication Pipeline Configuration
+# ==============================================
+#
+# This configuration file defines parameters for the three-stage pipeline:
+#   1. KMeans Clustering
+#   2. Pairwise Similarity Computation
+#   3. Duplicate Identification
+
+# --- Paths ---
+input_path: "./data/embeddings"
+output_path: "./output"
+cache_path: null  # If null, uses output_path
+
+# --- Data Schema ---
+id_field: "id"
+embedding_field: "embeddings"
+metadata_fields: []
+
+# --- KMeans Clustering ---
+n_clusters: 1000              # Number of clusters (>= 1000 recommended for large datasets)
+max_iter: 300                 # Maximum KMeans iterations
+tol: 1.0e-4                  # Convergence tolerance
+random_state: 42              # Random seed for reproducibility
+oversampling_factor: 2.0      # k-means++ oversampling factor
+max_samples_per_batch: 32768  # Samples per batch for distance computation
+
+# --- Pairwise Similarity ---
+pairwise_batch_size: 1024     # Batch size for N x N similarity computation
+distance_metric: "cosine"     # "cosine" or "l2"
+which_to_keep: "hard"         # "hard" (outliers), "easy" (centroid-proximate), "random"
+
+# --- Duplicate Identification ---
+# Set eps to enable duplicate identification.
+# Documents with cosine_similarity >= (1 - eps) are considered duplicates.
+# Smaller eps = stricter matching (higher similarity required).
+# Set to null to only compute pairwise scores without identifying duplicates.
+eps: 0.05                     # Typical range: 0.01 - 0.1
+
+# --- Logging ---
+verbose: false

@@ -1,0 +1,22 @@
+# Core dependencies
+numpy>=1.24.0
+pandas>=2.0.0
+pyarrow>=14.0.0
+loguru>=0.7.0
+pyyaml>=6.0
+
+# GPU-accelerated ML (requires NVIDIA GPU + CUDA)
+# Install via conda from rapidsai channel:
+#   conda install -c rapidsai -c conda-forge -c nvidia cuml cudf cupy
+cuml-cu12>=24.10
+cudf-cu12>=24.10
+cupy-cuda12x>=13.0
+
+# Deep learning
+torch>=2.0.0
+
+# Distributed computing
+ray>=2.9.0
+
+# File system support
+fsspec>=2023.1.0
